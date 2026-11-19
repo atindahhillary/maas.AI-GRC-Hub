@@ -206,18 +206,29 @@ async function journey(browser) {
 
   await step('A opens the hub as a guest and lands on onboarding', () => signUp(a), { critical: true })
 
-  await step('A completes onboarding', async () => {
+  await step('A completes onboarding, one step per page', async () => {
     const pick = (name, value) => a.locator(`label:has(input[name="${name}"][value="${value}"])`).click()
+    const next = () => a.getByRole('button', { name: 'Continue' }).click()
+    overflow.push(...await shot(a, 'onboarding-1'))
+    await next()
+    await seen(a, 'Step 1 of 4')
+    assert(!(await a.locator('input[name=countries]').first().isVisible()), 'empty step 1 moved on')
     await a.fill('input[name=name]', ORG_NAME)
     await pick('sector', 'ngo')
     await pick('size', '11-50')
+    await next()
+    await seen(a, 'Step 2 of 4')
+    overflow.push(...await shot(a, 'onboarding-2'))
     await pick('countries', 'KE')
     await pick('countries', 'UG')
     await pick('dataTypes', 'personal')
     await pick('dataTypes', 'children')
+    await next()
     await pick('platforms', 'm365')
     await pick('usesAI', 'on')
+    await next()
     await pick('budget', 'moderate')
+    overflow.push(...await shot(a, 'onboarding-4'))
     await a.getByText('Create workspace', { exact: true }).click()
     await a.waitForURL(/\/o\/[a-z0-9-]+$/)
     slug = new URL(a.url()).pathname.split('/')[2]
