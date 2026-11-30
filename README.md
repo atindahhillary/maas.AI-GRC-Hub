@@ -11,7 +11,7 @@ The principle: **reassurance is a sentence, proof is something a stranger can ch
 | Overview | Live KPI dashboard, risk distribution, regulatory footprint, priority findings, least proven areas, events timeline |
 | Risk Register | Likelihood x impact scoring, inherent to residual risk, owners, deadlines, matrix, CSV export. Bands: Low 1-7, Medium 8-14, High 15-25 |
 | Assessment | Plain-English controls tailored to the org's sector, size, data and platforms, mapped to ISO 27001, NIST CSF 2.0, CIS v8, Kenya DPA, GDPR, NIST AI RMF, ISO 42001 and the EU AI Act |
-| Live Tests | 20 checks on an owner-verified domain: SPF, DMARC, DKIM, DNSSEC, CAA, TLS, security headers, cookies, exposed `.env` and `.git`, security.txt |
+| Live Tests | 21 checks on an owner-verified domain: SPF, DMARC, DKIM, DNSSEC, CAA, TLS (including RSA vs elliptic-curve certificate keys), security headers, cookies, exposed `.env` and `.git`, security.txt |
 | Recommendations | Findings ranked by risk then effort, one click into the register |
 | Guardrails | Paste-ready DNS, web server, identity, cloud and AI guardrails, each with how to prove it is on |
 | Policies | SMART security and AI policies written for the org, each clause with a measure, target, owner and deadline, with approval and version history |

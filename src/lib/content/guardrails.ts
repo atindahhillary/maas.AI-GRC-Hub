@@ -279,6 +279,50 @@ Canonical: https://{domain}/.well-known/security.txt`,
     triggers: ['exposure.securitytxt'],
   },
   {
+    id: 'web-tls-ecdsa-pq',
+    title: 'Elliptic-curve certificate and post-quantum key exchange',
+    kind: 'web',
+    problem: 'A certificate with an RSA key would be forgeable if RSA is broken, and traffic recorded today could be decrypted later.',
+    action: 'Reissue the certificate with an ECDSA key, keep TLS 1.3, and offer hybrid post-quantum key exchange (X25519 + ML-KEM) first. ML-KEM needs OpenSSL 3.5 or newer. Most CDNs, including Cloudflare, already offer it.',
+    snippet: {
+      language: 'nginx',
+      code: `# 1. Reissue the certificate with an ECDSA key
+#    certbot certonly --key-type ecdsa --elliptic-curve secp256r1 -d {domain} -d www.{domain}
+
+# 2. nginx, inside the server block for {domain}
+ssl_protocols TLSv1.2 TLSv1.3;
+# Hybrid post-quantum first, classic X25519 as the fallback.
+ssl_ecdh_curve X25519MLKEM768:X25519:prime256v1;`,
+    },
+    verify: 'Rescan and confirm tls.keytype passes. Run openssl s_client -connect {domain}:443 -groups X25519MLKEM768 and confirm the handshake completes and the server key is EC.',
+    triggers: ['tls.keytype', 'NET-09'],
+  },
+  {
+    id: 'identity-ssh-ed25519',
+    title: 'Ed25519 SSH keys only',
+    kind: 'identity',
+    problem: 'RSA SSH keys for users and hosts would let an attacker log in or impersonate a server if RSA is broken.',
+    action: 'Give each admin a new Ed25519 key, add it to the servers, then turn off RSA for both host and user keys. Keep one session open while you test, so you cannot lock yourself out.',
+    snippet: {
+      language: 'bash',
+      code: String.raw`# On each admin's computer
+ssh-keygen -t ed25519 -C "name@{domain}"
+
+# On each server, in /etc/ssh/sshd_config
+HostKey /etc/ssh/ssh_host_ed25519_key
+HostKeyAlgorithms ssh-ed25519
+PubkeyAcceptedAlgorithms ssh-ed25519,sk-ssh-ed25519@openssh.com
+# OpenSSH 9.9 or newer: prefer hybrid post-quantum key exchange
+KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512,curve25519-sha256
+
+# Test the config, then reload
+sshd -t && systemctl reload ssh`,
+    },
+    verify: 'From a second terminal, run ssh -Q key and ssh -v to a server and confirm the host key and your login key are ssh-ed25519. An attempt with ssh -o PubkeyAcceptedAlgorithms=rsa-sha2-512 must be refused.',
+    triggers: ['NET-09'],
+    appliesIf: (p) => p.platforms.includes('on_prem') || p.platforms.some((x) => x === 'aws' || x === 'azure' || x === 'gcp'),
+  },
+  {
     id: 'identity-github-branch-protection',
     title: 'Protect main branches on GitHub',
     kind: 'identity',

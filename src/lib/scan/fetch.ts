@@ -60,7 +60,7 @@ export function get(url: string, timeoutMs = 8000): Promise<Fetched> {
   })
 }
 
-export interface TlsInfo { protocol: string | null; validTo: string | null; authorized: boolean; error?: string }
+export interface TlsInfo { protocol: string | null; validTo: string | null; authorized: boolean; error?: string; keyType?: 'RSA' | 'EC' | null; keyBits?: number }
 
 export function tlsInfo(host: string, timeoutMs = 8000): Promise<TlsInfo> {
   return new Promise((resolve) => {
@@ -71,7 +71,9 @@ export function tlsInfo(host: string, timeoutMs = 8000): Promise<TlsInfo> {
     const deadline = setTimeout(() => finish({ protocol: null, validTo: null, authorized: false, error: 'timeout' }), timeoutMs)
     socket.once('secureConnect', () => {
       const cert = socket.getPeerCertificate()
-      finish({ protocol: socket.getProtocol(), validTo: cert?.valid_to ?? null, authorized: socket.authorized, error: socket.authorizationError ? String(socket.authorizationError) : undefined })
+      // Node exposes modulus only for RSA keys and asn1Curve/nistCurve only for EC keys.
+      const keyType = cert?.modulus ? 'RSA' : cert?.asn1Curve || cert?.nistCurve ? 'EC' : null
+      finish({ protocol: socket.getProtocol(), validTo: cert?.valid_to ?? null, authorized: socket.authorized, error: socket.authorizationError ? String(socket.authorizationError) : undefined, keyType, keyBits: cert?.bits })
     })
     socket.once('timeout', () => finish({ protocol: null, validTo: null, authorized: false, error: 'timeout' }))
     socket.once('error', (e) => finish({ protocol: null, validTo: null, authorized: false, error: e.message }))
