@@ -62,9 +62,11 @@ The donor questionnaire arrives with ten working days on it. Subscriptions get p
 
 | Tier | Price | What it includes |
 |---|---|---|
-| **Free** | $0 | Tailored assessment, framework mapping, claimed score, and the fact that a proven score exists and differs |
-| **Proof** | **$2,400 / year** | One verified domain, 21 live tests, evidence vault, hash-chained ledger, signed attestations, public trust page, risk register, generated policies |
-| **Multi-entity** | **$6,000 / year** | Five workspaces, policy version history, consultant console. Extra workspaces $900 / year |
+| **Free** | $0 | Tailored assessment, framework mapping, one verified domain, all 21 live tests, and the claimed and proven scores side by side. Seeing your own gap is free |
+| **Proof** | **$2,400 / year** | Keeping the proof: evidence vault, hash-chained ledger, signed attestations, public trust page and verifier, risk register, generated policies with version history, audit exports |
+| **Multi-entity** | **$6,000 / year** | Five workspaces, consultant console. Extra workspaces $900 / year |
+
+**The free and paid line is drawn at keeping the proof, not at seeing it.** Running the tests costs cents and showing an organisation its own uncomfortable number is the entire sales argument, so it has to be free to be believed. What is worth paying for is everything that makes the result durable and publishable to someone else: stored evidence, the ledger, the signed attestation, the trust page.
 
 List price in USD, show KES at checkout, bill annually, accept M-Pesa.
 
@@ -112,5 +114,5 @@ That last row is the one that matters. A pricing test that cannot tell you the p
 ## Open
 
 - No billing exists in the product yet. This is a decision, not an implementation.
-- The free tier has to show that the gap exists without showing what is in it, or it either gives everything away or shows nothing worth paying for. That boundary is a product decision still to be made.
+- The free tier gives away the tests. That is deliberate, but it is the riskiest line in this document: if the score alone is enough for a donor, nobody upgrades. The bet is that a donor wants a link they can verify, not a screenshot. Watch for organisations that run the tests monthly and never pay, because that is the bet failing.
 - Prices quoted to Antler, Baobab and Madica on 12 December 2026 were $99 and $299 a month. If this document is adopted, those three need correcting at the first conversation, not hidden.
