@@ -63,7 +63,7 @@ The donor questionnaire arrives with ten working days on it. Subscriptions get p
 | Tier | Price | What it includes |
 |---|---|---|
 | **Free** | $0 | Tailored assessment, framework mapping, claimed score, and the fact that a proven score exists and differs |
-| **Proof** | **$2,400 / year** | One verified domain, 20 live tests, evidence vault, hash-chained ledger, signed attestations, public trust page, risk register, generated policies |
+| **Proof** | **$2,400 / year** | One verified domain, 21 live tests, evidence vault, hash-chained ledger, signed attestations, public trust page, risk register, generated policies |
 | **Multi-entity** | **$6,000 / year** | Five workspaces, policy version history, consultant console. Extra workspaces $900 / year |
 
 List price in USD, show KES at checkout, bill annually, accept M-Pesa.
